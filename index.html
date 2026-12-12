@@ -84,7 +84,29 @@ summary{cursor:pointer;font-weight:700;font-size:14px;min-height:32px}
 .sav .grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 @media(max-width:860px){.sav .grid{grid-template-columns:minmax(0,1fr)}}
 .loss{border-radius:16px;background:var(--soft);border:1px solid var(--line);padding:22px}
-.loss .big{color:var(--brick)}
+.loss .big{color:var(--teal);font-size:clamp(34px,7vw,64px);white-space:normal}
+.tabsband{padding-top:18px;padding-bottom:0}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:700;font-size:15px;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 16px;min-height:48px;cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--navy);border-bottom-color:var(--navy)}
+#p-fd,#p-sav{padding-top:24px}
+.layers .ly{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.layers .ly:first-child{border-top:0}
+.layers .dot{width:14px;height:14px;border-radius:50%}
+.layers b{display:block;font-size:15px}.layers small{color:var(--muted);font-size:13px}
+.layers .n{font-weight:800;font-size:18px;white-space:nowrap}
+.layers .hl .n{color:var(--gold)}
+.cta2{margin-top:14px;border-radius:16px;padding:20px;background:var(--navy);color:var(--bg)}
+.cta2 h3{margin:0 0 6px;font-size:20px}
+.cta2 p{margin:0;opacity:.9;font-size:14.5px}
+.cta2 .btn.p{background:var(--teal);border-color:var(--teal);color:#fff}
+.cta2 .btn.o{color:var(--bg);border-color:rgba(255,255,255,.5)}
+.split .r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.split .r:first-child{border-top:0}
+.split .r b{display:block;font-size:15px}
+.split .r small{color:var(--muted)}
+.split .r .n{text-align:right;font-weight:700;white-space:nowrap}
+.split .r .e{text-align:right;font-weight:800;color:var(--teal);white-space:nowrap}
 h2.sec{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
 footer{border-top:1px solid var(--line)}
 footer p{font-size:13px;color:var(--muted);margin:0 0 8px;max-width:115ch}
@@ -97,7 +119,11 @@ footer b{color:var(--ink)}
 <nav class="contact" aria-label="Contact"><a class="wa" href="https://wa.me/919874125821?text=Hi%20Samir%2C%20I%20used%20the%20FD%20calculator%20and%20would%20like%20a%20free%20FD%20review.">WhatsApp +91 98741 25821</a><a href="mailto:ops@omfiwealth.com">ops@omfiwealth.com</a><a href="mailto:omfiwealthops@gmail.com">omfiwealthops@gmail.com</a><a href="https://omfiwealth.com">omfiwealth.com</a></nav>
 </div></div>
 
-<main class="band">
+<div class="band tabsband"><div class="tabs" role="tablist" aria-label="Calculators">
+<button role="tab" id="t-fd" aria-selected="true" aria-controls="p-fd">FD after tax</button>
+<button role="tab" id="t-sav" aria-selected="false" aria-controls="p-sav">Savings account</button>
+</div></div>
+<main class="band" id="p-fd" role="tabpanel" aria-labelledby="t-fd">
 <header>
 <h1>What does your FD really pay after tax?</h1>
 <p>Enter your fixed deposit and tax slab. See what you keep, how much tax is still due after the bank's TDS, and how FD, debt funds, arbitrage funds and hybrid SIFs compare after tax.</p>
@@ -159,37 +185,65 @@ footer b{color:var(--ink)}
 </div>
 </main>
 
-<section class="band sav" aria-label="Savings account">
-<h2 class="sec">Money sitting in your savings account?</h2>
-<p style="margin:0;color:var(--muted);max-width:66ch">Savings interest is low, it is taxed at your slab, and prices keep rising. See what idle money really costs you each year.</p>
+<section class="band sav" id="p-sav" role="tabpanel" aria-labelledby="t-sav" hidden>
+<header>
+<h1>What is idle money in your savings account costing you?</h1>
+<p>Savings interest is low and taxed at your slab. Keep your instant money where it is, put your emergency reserve to work, and plan the rest.</p>
+</header>
 <div class="grid">
 <section class="panel">
 <label for="sAmt">Balance in savings account</label>
-<div class="in"><span>₹</span><input id="sAmt" inputmode="numeric" value="5,00,000" autocomplete="off"></div>
+<div class="in"><span>₹</span><input id="sAmt" inputmode="numeric" value="15,00,000" autocomplete="off"></div>
+<label for="exp">Monthly household expenses</label>
+<div class="in"><span>₹</span><input id="exp" inputmode="numeric" value="1,00,000" autocomplete="off"></div>
+<span class="lbl" id="slabL2">Your income tax slab</span>
+<div class="chips" id="slabs2" role="group" aria-labelledby="slabL2"></div>
+<details>
+<summary>Assumed rates (illustrative, not forecasts)</summary>
 <div class="two">
-<div><label for="sRate">Savings interest</label><div class="in"><input id="sRate" type="number" step="0.05" min="0" max="10" value="2.7"><span>%</span></div></div>
-<div><label for="infl">Inflation (assumed)</label><div class="in"><input id="infl" type="number" step="0.1" min="0" max="15" value="5"><span>%</span></div></div>
+<div><label for="sRate">Savings account</label><div class="in"><input id="sRate" type="number" step="0.05" min="0" max="10" value="2.7"><span>%</span></div></div>
+<div><label for="rLiq">Liquid fund</label><div class="in"><input id="rLiq" type="number" step="0.1" min="0" max="12" value="6.5"><span>%</span></div></div>
+<div><label for="infl">Inflation</label><div class="in"><input id="infl" type="number" step="0.1" min="0" max="15" value="5"><span>%</span></div></div>
 </div>
-<div class="hint">Uses the tax slab you chose above. Under the old regime, up to ₹10,000 of savings interest can be deducted; this tool ignores that.</div>
+</details>
+<div class="hint">Instant money = 2 months of expenses. Emergency reserve = the next 4 months, so 6 months in all.</div>
 </section>
 <section aria-live="polite">
 <div class="loss">
-<div class="k" style="font-size:14px;color:var(--muted)">In today's money, you lose about</div>
-<div class="big" id="sLoss">–</div>
+<div class="k" style="font-size:14px;color:var(--muted)">Your emergency reserve alone could earn about</div>
+<div class="big" id="sMore">–</div>
 <div id="sLine">–</div>
 </div>
-<div class="three" style="margin-top:12px">
-<div class="tile"><div class="k">Interest after tax</div><div class="v t" id="sInt">–</div></div>
-<div class="tile"><div class="k">Lost to rising prices</div><div class="v b" id="sInf">–</div></div>
-<div class="tile"><div class="k">Same money in an FD, after tax</div><div class="v" id="sFd">–</div></div>
+<div class="card">
+<h2>Your money in three layers</h2>
+<p class="sub">Based on your monthly expenses.</p>
+<div class="layers">
+<div class="ly"><div class="dot" style="background:var(--muted)"></div><div><b>Instant money</b><small>2 months of expenses · keep in savings</small></div><div class="n" id="lInst">–</div></div>
+<div class="ly"><div class="dot" style="background:var(--teal)"></div><div><b>Emergency reserve</b><small>Next 4 months · low-risk, easy-access options such as liquid funds</small></div><div class="n" id="lRes">–</div></div>
+<div class="ly hl"><div class="dot" style="background:var(--gold)"></div><div><b>Surplus</b><small>Beyond 6 months of expenses · needs a plan</small></div><div class="n" id="lSur">–</div></div>
 </div>
-<div class="note">Keep an emergency fund you can reach any day. Beyond that, idle money is worth a plan.</div>
+</div>
+<div class="cta2" id="ctaBox">
+<h3 id="ctaH">Let's plan your surplus</h3>
+<p>Where it should go depends on when you'll need it, your tax slab and how much ups and downs suit you. Let's work it out together, free and with no obligation.</p>
+<div class="actions">
+<a class="btn p" href="https://wa.me/919874125821?text=Hi%20Samir%2C%20I%20used%20the%20savings%20calculator%20and%20have%20some%20idle%20money%20to%20plan.">WhatsApp +91 98741 25821</a>
+<a class="btn o" href="mailto:ops@omfiwealth.com?subject=Planning%20my%20idle%20savings">ops@omfiwealth.com</a>
+<a class="btn o" href="mailto:omfiwealthops@gmail.com?subject=Planning%20my%20idle%20savings">omfiwealthops@gmail.com</a>
+</div>
+</div>
+<div class="three" style="margin-top:12px">
+<div class="tile"><div class="k">Savings interest, after tax</div><div class="v" id="sAll">–</div></div>
+<div class="tile"><div class="k">Lost to rising prices</div><div class="v b" id="sInf">–</div></div>
+<div class="tile"><div class="k">Real change in value</div><div class="v b" id="sReal">–</div></div>
+</div>
+<div class="note">Liquid funds can usually be redeemed on any business day; money typically reaches your bank in 1–2 working days. That's why the first 2 months stay in savings.</div>
 </section>
 </div>
 </section>
 
 <footer class="band">
-<p><b>How this is worked out.</b> FD interest is taxed every year at your slab plus 4% cess, so less is left to compound; TDS is shown at 10% (with PAN, above the bank's threshold). Debt fund gains are taxed at your slab when you redeem. Arbitrage fund and hybrid SIF gains are assumed long-term (held over 12 months; some hybrid SIFs need 24), taxed at 12.5% plus cess; the yearly ₹1.25 lakh exemption and surcharge are ignored. Advance tax applies if tax due after TDS is more than ₹10,000 a year (resident senior citizens without business income are exempt). Rules can change; confirm your own case with your CA.</p>
+<p><b>How this is worked out.</b> FD interest is taxed every year at your slab plus 4% cess, so less is left to compound; TDS is shown at 10% (with PAN, above the bank's threshold). Debt fund gains are taxed at your slab when you redeem. Arbitrage fund and hybrid SIF gains are assumed long-term (held over 12 months; some hybrid SIFs need 24), taxed at 12.5% plus cess; the yearly ₹1.25 lakh exemption and surcharge are ignored. Liquid and debt fund gains are taxed at your slab; the savings tab shows liquid fund earnings as if taxed each year, for easy comparison (in practice, only when you redeem). Advance tax applies if tax due after TDS is more than ₹10,000 a year (resident senior citizens without business income are exempt). Rules can change; confirm your own case with your CA.</p>
 <p><b>Important.</b> Illustrative only, not a forecast or a recommendation. Fund returns are market-linked and not guaranteed; mutual funds and SIFs are not covered by deposit insurance. SIFs need ₹10 lakh per PAN. Mutual fund and SIF investments are subject to market risks; read all scheme and strategy documents carefully. Nothing you enter here is stored or sent anywhere.</p>
 <p><b>OMFI Wealth</b> · Samir Nandi, Co-founder · AMFI-registered Mutual Fund Distributor · ARN-100216 · APRN08961</p>
 <p>ED-79, Rajdanga Main Road, Sector E, Kasba, Kolkata 700107 (near Siemens) · WhatsApp +91 98741 25821 · ops@omfiwealth.com · omfiwealthops@gmail.com · <a href="https://omfiwealth.com" style="color:inherit">omfiwealth.com</a></p>
@@ -204,11 +258,18 @@ let slab=30;
 const inr=n=>(n<0?'−':'')+'₹'+Math.round(Math.abs(n)).toLocaleString('en-IN');
 const lakh=n=>{const a=Math.abs(n),s=n<0?'−':'';return a>=1e7?s+'₹'+(a/1e7).toFixed(2)+' Cr':a>=1e5?s+'₹'+(a/1e5).toFixed(2)+' L':inr(n)};
 const num=v=>{const x=parseFloat(String(v).replace(/[^0-9.]/g,''));return isFinite(x)?x:0};
-$('slabs').innerHTML=SLABS.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===slab}">${s}%</button>`).join('');
-$('slabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;slab=+b.dataset.s;
-  for(const x of $('slabs').children)x.setAttribute('aria-pressed',x===b);calc()});
-for(const id of ['amt','sAmt'])$(id).addEventListener('blur',()=>{const v=num($(id).value);$(id).value=v?Math.round(v).toLocaleString('en-IN'):''});
-for(const id of ['amt','rate','yrs','rDebt','rArb','rSif','sAmt','sRate','infl'])$(id).addEventListener('input',calc);
+for(const g of ['slabs','slabs2']){
+  $(g).innerHTML=SLABS.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===slab}">${s}%</button>`).join('');
+  $(g).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;slab=+b.dataset.s;
+    for(const gg of ['slabs','slabs2'])for(const x of $(gg).children)x.setAttribute('aria-pressed',+x.dataset.s===slab);calc()});
+}
+// tabs
+const show=w=>{const sav=w==='sav';$('p-fd').hidden=sav;$('p-sav').hidden=!sav;$('t-fd').setAttribute('aria-selected',!sav);$('t-sav').setAttribute('aria-selected',sav)};
+$('t-fd').addEventListener('click',()=>{show('fd');history.replaceState(null,'','#fd')});
+$('t-sav').addEventListener('click',()=>{show('sav');history.replaceState(null,'','#savings')});
+if(location.hash==='#savings')show('sav');
+for(const id of ['amt','sAmt','exp'])$(id).addEventListener('blur',()=>{const v=num($(id).value);$(id).value=v?Math.round(v).toLocaleString('en-IN'):''});
+for(const id of ['amt','rate','yrs','rDebt','rArb','rSif','sAmt','exp','sRate','rLiq','infl'])$(id).addEventListener('input',calc);
 function calc(){
   const P=num($('amt').value), r=num($('rate').value)/100, n=Math.max(1,Math.min(15,Math.round(num($('yrs').value)||1)));
   const t=slab/100*CESS;
@@ -242,12 +303,17 @@ function calc(){
   const msg=`My FD check (calculator.omfiwealth.com): ${lakh(P)} FD at ${(r*100).toFixed(2)}% in the ${slab}% slab pays ${(keep*100).toFixed(2)}% after tax. Bank TDS ${inr(tds)}, real tax ${inr(tax)}.`;
   $('share').href='https://wa.me/?text='+encodeURIComponent(msg);
   // savings
-  const S=num($('sAmt').value), sr=num($('sRate').value)/100, inf=num($('infl').value)/100;
-  const sInt=S*sr*(1-t), sInf=S*inf, sReal=sInt-sInf, sFd=S*keep;
-  $('sInt').textContent=inr(sInt); $('sInf').textContent=inr(sInf); $('sFd').textContent=inr(sFd);
-  $('sLoss').textContent=sReal<0?inr(-sReal)+' a year':'nothing';
-  $('sLine').textContent=!S?'Enter your balance.':sReal<0?`${lakh(S)} earning ${(sr*100).toFixed(2)}% (${inr(sInt)} after tax) while prices rise ${(inf*100).toFixed(1)}%. Its real value shrinks every year.`
-     :`At these numbers, interest after tax keeps up with inflation.`;
+  const S=num($('sAmt').value), E=num($('exp').value);
+  const sr=num($('sRate').value)/100, rl=num($('rLiq').value)/100, inf=num($('infl').value)/100;
+  const inst=Math.min(S,2*E), res=Math.min(S-inst,4*E), sur=Math.max(0,S-inst-res);
+  const more=res*(rl-sr)*(1-t), allSav=S*sr*(1-t);
+  $('lInst').textContent=lakh(inst); $('lRes').textContent=lakh(res); $('lSur').textContent=lakh(sur);
+  $('sMore').textContent=more>0?inr(more):'—';
+  $('sLine').textContent=!S?'Enter your balance.':res>0?`more a year after tax, if your ${lakh(res)} emergency reserve sat in a liquid fund at the assumed ${(rl*100).toFixed(1)}% instead of savings at ${(sr*100).toFixed(1)}%. Liquid fund returns are not guaranteed.`
+     :'Your balance is within 2 months of expenses: keep it in savings for instant needs.';
+  $('ctaH').textContent=sur>0?`${lakh(sur)} is sitting idle. Let's plan it.`:`Want a second look at your savings?`;
+  $('sAll').textContent=inr(allSav)+'/yr'; $('sInf').textContent=inr(S*inf)+'/yr';
+  const rv=allSav-S*inf; $('sReal').textContent=(rv<0?'−':'+')+inr(Math.abs(rv)).replace('−','')+'/yr';
 }
 calc();
 }
