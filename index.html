@@ -111,6 +111,61 @@ h2.sec{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
 footer{border-top:1px solid var(--line)}
 footer p{font-size:13px;color:var(--muted);margin:0 0 8px;max-width:115ch}
 footer b{color:var(--ink)}
+
+/* compact */
+body{font-size:15px;line-height:1.45}
+.band{padding:clamp(12px,2vw,22px) max(4vw,14px)}
+.top .band{padding-top:8px;padding-bottom:8px;gap:10px}
+.brand img{height:34px}.brand .lg{padding:4px 8px;border-radius:8px}
+.brand b{font-size:15px}.brand small{font-size:11px}
+@media(max-width:700px){.brand small{display:none}}
+.contact{gap:6px}.contact a{font-size:12px;padding:5px 11px;min-height:34px}
+.tabsband{padding-top:6px;padding-bottom:0}
+.tabs button{padding:8px 14px;min-height:42px;font-size:14.5px}
+#p-fd,#p-sav{padding-top:14px}
+header h1{font-size:clamp(22px,2.6vw,30px);margin:0 0 4px}
+header p{font-size:14px}
+.grid{margin-top:12px;gap:clamp(14px,2vw,22px)}
+.panel{padding:16px;border-radius:14px}
+label,.lbl{font-size:13px;margin:10px 0 4px}
+input,select{padding:8px 10px;min-height:40px;font-size:15px}
+.in span{padding:0 10px;font-size:14px}
+.chips{gap:6px}.chips button{min-height:38px;padding:0 12px;font-size:13px}
+.hint{font-size:12px;margin-top:4px}
+details{margin-top:10px;padding-top:8px}
+summary{font-size:13px}
+.two{gap:10px}.two label{margin-top:10px}
+.res{padding:14px 18px;border-radius:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}
+.res .k{grid-column:1/-1;font-size:13px}
+.res .big{font-size:clamp(34px,4.4vw,48px);margin:0}
+.res .s{font-size:14px}
+.card{margin-top:10px;padding:12px 14px;border-radius:12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.three{gap:8px}.tile{padding:8px 10px;border-radius:10px}
+.tile .k{font-size:12px}.tile .v{font-size:19px}
+.flag{margin-top:8px;font-size:12.5px;padding:7px 10px}
+.row{margin:6px 0}.row .lab{font-size:13px}.track{height:12px;margin-top:3px}
+.note{font-size:13px;margin-top:6px}
+.actions{margin-top:10px;gap:8px}.btn{padding:9px 15px;min-height:40px;font-size:14px}
+.loss{padding:14px 18px;border-radius:14px}
+.loss .big{font-size:clamp(30px,4vw,44px)!important}
+.layers .ly{padding:7px 0}.layers b{font-size:14px}.layers small{font-size:12px}.layers .n{font-size:16px}
+.cta2{margin-top:10px;padding:14px 16px;border-radius:14px}.cta2 h3{font-size:17px}.cta2 p{font-size:13px}
+footer{margin-top:10px}
+@media(max-width:560px){.res{grid-template-columns:minmax(0,1fr)}}
+
+.actions.stack{border-top:1px solid var(--line);padding-top:12px}
+.actions.stack .btn{flex:1 1 200px}
+h2.mini{font-size:14px;margin:14px 0 8px;border-top:1px solid var(--line);padding-top:12px}
+.loss{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-items:center}
+.loss .k{grid-column:1/-1}
+#sLine{font-size:14px}
+@media(max-width:560px){.loss{grid-template-columns:minmax(0,1fr)}}
+.cta2 .actions{gap:6px}.cta2 .btn{padding:7px 12px;font-size:13px;min-height:38px}
+
+.actions.mobonly{display:none}
+@media(max-width:860px){.actions.stack{display:none}.actions.mobonly{display:flex}}
+@media(max-width:560px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{padding:7px}.tile .k{font-size:11px}.tile .v{font-size:15px}}
 </style>
 </head>
 <body>
@@ -126,19 +181,21 @@ footer b{color:var(--ink)}
 <main class="band" id="p-fd" role="tabpanel" aria-labelledby="t-fd">
 <header>
 <h1>What does your FD really pay after tax?</h1>
-<p>Enter your fixed deposit and tax slab. See what you keep, how much tax is still due after the bank's TDS, and how FD, debt funds, arbitrage funds and hybrid SIFs compare after tax.</p>
+<p>See what you keep after tax, the tax still due after the bank's TDS, and how FD, debt, arbitrage and hybrid SIF compare.</p>
 </header>
 <div class="grid">
 <section class="panel" aria-label="Your FD">
 <label for="amt">FD amount</label>
 <div class="in"><span>₹</span><input id="amt" inputmode="numeric" value="25,00,000" autocomplete="off"></div>
-<label for="rate">FD interest rate (% a year)</label>
-<div class="in"><input id="rate" type="number" step="0.05" min="0" max="15" value="7.2"><span>%</span></div>
+<div class="two">
+<div><label for="rate">FD interest rate</label>
+<div class="in"><input id="rate" type="number" step="0.05" min="0" max="15" value="7.2"><span>%</span></div></div>
+<div><label for="yrs">For how many years?</label>
+<div class="in"><input id="yrs" type="number" min="1" max="15" step="1" value="3"><span>yrs</span></div></div>
+</div>
 <span class="lbl" id="slabL">Your income tax slab</span>
 <div class="chips" id="slabs" role="group" aria-labelledby="slabL"></div>
-<div class="hint">Plus 4% cess. New regime: 30% applies above ₹24 lakh of income; up to ₹12 lakh of total income is effectively tax-free.</div>
-<label for="yrs">How many years?</label>
-<div class="in"><input id="yrs" type="number" min="1" max="15" step="1" value="3"><span>years</span></div>
+<div class="hint">Plus 4% cess. New regime: 30% above ₹24 L income; up to ₹12 L effectively tax-free.</div>
 <details>
 <summary>Assumed fund returns (illustrative, not forecasts)</summary>
 <div class="two">
@@ -148,6 +205,10 @@ footer b{color:var(--ink)}
 </div>
 <div class="hint">Only the FD rate is fixed. Fund returns are market-linked and change; these numbers are just for comparison.</div>
 </details>
+<div class="actions stack">
+<a class="btn p" href="https://wa.me/919874125821?text=Hi%20Samir%2C%20I%20used%20the%20FD%20calculator%20and%20would%20like%20a%20free%20FD%20review.">Book a free FD review</a>
+<a class="btn o" id="share" href="#" target="_blank" rel="noopener">Share my result on WhatsApp</a>
+</div>
 </section>
 
 <section aria-live="polite">
@@ -159,7 +220,7 @@ footer b{color:var(--ink)}
 
 <div class="card">
 <h2>The TDS gap</h2>
-<p class="sub">The bank deducts 10% TDS. Your real tax depends on your slab.</p>
+
 <div class="three">
 <div class="tile"><div class="k">Bank deducts (TDS 10%)</div><div class="v" id="tds">–</div></div>
 <div class="tile"><div class="k">Your real tax a year</div><div class="v b" id="tax">–</div></div>
@@ -170,15 +231,15 @@ footer b{color:var(--ink)}
 
 <div class="card">
 <h2 id="cmpH">After all tax, at the end</h2>
-<p class="sub">Final value after tax, with the bar showing the growth (gain) for each option.</p>
+
 <div class="row"><div class="lab"><span>Fixed deposit <small id="fdS"></small></span><b id="fdV">–</b></div><div class="track"><div class="fill" id="fdB" style="background:var(--muted)"></div></div></div>
 <div class="row"><div class="lab"><span>Debt fund <small id="dbS"></small></span><b id="dbV">–</b></div><div class="track"><div class="fill" id="dbB" style="background:var(--navy)"></div></div></div>
 <div class="row"><div class="lab"><span>Arbitrage fund <small id="arS"></small></span><b id="arV">–</b></div><div class="track"><div class="fill" id="arB" style="background:var(--teal)"></div></div></div>
 <div class="row" id="sifRow"><div class="lab"><span>Hybrid SIF <small id="sfS"></small></span><b id="sfV">–</b></div><div class="track"><div class="fill" id="sfB" style="background:var(--gold)"></div></div></div>
 <div class="note" id="diff">–</div>
-<div class="actions">
+<div class="actions mobonly">
 <a class="btn p" href="https://wa.me/919874125821?text=Hi%20Samir%2C%20I%20used%20the%20FD%20calculator%20and%20would%20like%20a%20free%20FD%20review.">Book a free FD review</a>
-<a class="btn o" id="share" href="#" target="_blank" rel="noopener">Share my result on WhatsApp</a>
+<a class="btn o" id="share2" href="#" target="_blank" rel="noopener">Share my result on WhatsApp</a>
 </div>
 </div>
 </section>
@@ -187,8 +248,8 @@ footer b{color:var(--ink)}
 
 <section class="band sav" id="p-sav" role="tabpanel" aria-labelledby="t-sav" hidden>
 <header>
-<h1>What is idle money in your savings account costing you?</h1>
-<p>Savings interest is low and taxed at your slab. Keep your instant money where it is, put your emergency reserve to work, and plan the rest.</p>
+<h1>What is idle money in savings costing you?</h1>
+<p>Keep instant money in savings, put your emergency reserve to work, and plan the rest.</p>
 </header>
 <div class="grid">
 <section class="panel">
@@ -207,6 +268,13 @@ footer b{color:var(--ink)}
 </div>
 </details>
 <div class="hint">Instant money = 2 months of expenses. Emergency reserve = the next 4 months, so 6 months in all.</div>
+<h2 class="mini">If it all stays in savings</h2>
+<div class="three">
+<div class="tile"><div class="k">Savings interest, after tax</div><div class="v" id="sAll">–</div></div>
+<div class="tile"><div class="k">Lost to rising prices</div><div class="v b" id="sInf">–</div></div>
+<div class="tile"><div class="k">Real change in value</div><div class="v b" id="sReal">–</div></div>
+</div>
+<div class="note">Liquid funds can usually be redeemed on any business day; money typically reaches your bank in 1–2 working days. That's why the first 2 months stay in savings.</div>
 </section>
 <section aria-live="polite">
 <div class="loss">
@@ -216,7 +284,7 @@ footer b{color:var(--ink)}
 </div>
 <div class="card">
 <h2>Your money in three layers</h2>
-<p class="sub">Based on your monthly expenses.</p>
+
 <div class="layers">
 <div class="ly"><div class="dot" style="background:var(--muted)"></div><div><b>Instant money</b><small>2 months of expenses · keep in savings</small></div><div class="n" id="lInst">–</div></div>
 <div class="ly"><div class="dot" style="background:var(--teal)"></div><div><b>Emergency reserve</b><small>Next 4 months · low-risk, easy-access options such as liquid funds</small></div><div class="n" id="lRes">–</div></div>
@@ -232,12 +300,6 @@ footer b{color:var(--ink)}
 <a class="btn o" href="mailto:omfiwealthops@gmail.com?subject=Planning%20my%20idle%20savings">omfiwealthops@gmail.com</a>
 </div>
 </div>
-<div class="three" style="margin-top:12px">
-<div class="tile"><div class="k">Savings interest, after tax</div><div class="v" id="sAll">–</div></div>
-<div class="tile"><div class="k">Lost to rising prices</div><div class="v b" id="sInf">–</div></div>
-<div class="tile"><div class="k">Real change in value</div><div class="v b" id="sReal">–</div></div>
-</div>
-<div class="note">Liquid funds can usually be redeemed on any business day; money typically reaches your bank in 1–2 working days. That's why the first 2 months stay in savings.</div>
 </section>
 </div>
 </section>
@@ -301,7 +363,7 @@ function calc(){
   $('diff').textContent=!P?'':best[0]==='the FD'?`At these numbers, the FD comes out ahead. That's a fine answer.`
     :`At these assumed returns, ${best[0]} ends about ${lakh(best[1]-fd)} ahead of the FD after tax. Fund returns are not guaranteed.`;
   const msg=`My FD check (calculator.omfiwealth.com): ${lakh(P)} FD at ${(r*100).toFixed(2)}% in the ${slab}% slab pays ${(keep*100).toFixed(2)}% after tax. Bank TDS ${inr(tds)}, real tax ${inr(tax)}.`;
-  $('share').href='https://wa.me/?text='+encodeURIComponent(msg);
+  $('share').href=$('share2').href='https://wa.me/?text='+encodeURIComponent(msg);
   // savings
   const S=num($('sAmt').value), E=num($('exp').value);
   const sr=num($('sRate').value)/100, rl=num($('rLiq').value)/100, inf=num($('infl').value)/100;
