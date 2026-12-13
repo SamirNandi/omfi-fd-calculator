@@ -345,16 +345,18 @@ function calc(){
      :due>0?`A small amount is still due, payable when you file your return. If your total tax due after TDS crosses ₹10,000 a year, advance tax applies.`
      :`At this slab the bank's TDS covers your tax${due<0?'; claim the extra back in your return, or give Form 15G/15H to the bank if eligible':''}.`;
   // comparison
-  const fd=P*Math.pow(1+keep,n);
+  let fd=P, fdTax=0; for(let y=0;y<n;y++){const i=fd*r; fdTax+=i*t; fd+=i*(1-t)}
+  const fdPre=P*Math.pow(1+r,n);
   const rd=num($('rDebt').value)/100, ra=num($('rArb').value)/100, rs=num($('rSif').value)/100;
   const end=(rr,tx)=>{const g=P*Math.pow(1+rr,n)-P;return P+(g>0?g*(1-tx):g)};
   const db=end(rd,t), ar=end(ra,LTCG), sf=end(rs,LTCG);
   $('cmpH').textContent=`After all tax, at the end of ${n} year${n>1?'s':''}`;
-  $('fdS').textContent=`${(r*100).toFixed(2)}% · slab every year`;
-  $('dbS').textContent=`${(rd*100).toFixed(1)}% · slab at exit`;
-  $('arS').textContent=`${(ra*100).toFixed(1)}% · 12.5% at exit`;
+  const gT=(rr,tx)=>Math.max(0,P*Math.pow(1+rr,n)-P)*tx;
+  $('fdS').textContent=`${(r*100).toFixed(2)}% · ${inr(fdTax)} tax paid yearly (before tax: ${lakh(fdPre)})`;
+  $('dbS').textContent=`${(rd*100).toFixed(1)}% · ${inr(gT(rd,t))} tax at exit`;
+  $('arS').textContent=`${(ra*100).toFixed(1)}% · ${inr(gT(ra,LTCG))} tax at exit`;
   const sifOk=P>=1e6;
-  $('sfS').textContent=sifOk?`${(rs*100).toFixed(1)}% · 12.5% at exit`:`needs ₹10 lakh per PAN`;
+  $('sfS').textContent=sifOk?`${(rs*100).toFixed(1)}% · ${inr(gT(rs,LTCG))} tax at exit`:`needs ₹10 lakh per PAN`;
   $('sifRow').classList.toggle('off',!sifOk);
   const vals={fd,db,ar,sf}; const m=Math.max(fd-P,db-P,ar-P,sifOk?sf-P:0,1);
   for(const id of ['fd','db','ar','sf']){const g=vals[id]-P;$(id+'V').textContent=`${lakh(vals[id])}  (+${lakh(g)})`;$(id+'B').style.width=Math.max(0,g/m*100)+'%'}
