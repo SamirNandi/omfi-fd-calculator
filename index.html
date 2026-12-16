@@ -416,7 +416,7 @@ noteBtn:'WhatsApp-এ বিনামূল্যে FD ট্যাক্স �
 noteHint:'এক পাতায় আপনার কর, TDS-এর ফাঁক আর কর বাদে তুলনা, সমীর নিজে পাঠাবেন।',
 book:'বিনামূল্যে FD রিভিউ বুক করুন', share:'WhatsApp-এ ফলাফল শেয়ার করুন',
 resK:'আপনার FD আসলে দেয়', tdsH:'TDS-এর ফাঁক', tdsK:'ব্যাংক কাটে (TDS 10%)', taxK:'বছরে আপনার আসল কর',
-h1sav:'সেভিংসে অলস পড়ে থাকা টাকায় আপনার কত ক্ষতি হচ্ছে?',
+h1sav:'সেভিংসে পড়ে থাকা টাকায় আপনার কত ক্ষতি হচ্ছে?',
 psav:'হাতের টাকা সেভিংসে রাখুন, ইমার্জেন্সি রিজার্ভকে কাজে লাগান, আর বাকিটার পরিকল্পনা করুন।',
 lBal:'সেভিংস অ্যাকাউন্টে জমা টাকা', lExp:'সংসারের মাসিক খরচ',
 sumSav:'ধরে নেওয়া হার (উদাহরণ মাত্র, পূর্বাভাস নয়)', lSr:'সেভিংস অ্যাকাউন্ট', lLiq:'লিকুইড ফান্ড', lInf:'মূল্যবৃদ্ধি',
@@ -537,15 +537,15 @@ function calc(){
     ?L(`more a year after tax, if your ${lakh(res)} emergency reserve sat in a liquid fund at the assumed ${pc(rl,1)} instead of savings at ${pc(sr,1)}. Liquid fund returns are not guaranteed.`,
        `বছরে কর বাদে বাড়তি, যদি আপনার ${lakh(res)} ইমার্জেন্সি রিজার্ভ ${pc(sr,1)} হারের সেভিংসের বদলে ধরে নেওয়া ${pc(rl,1)} হারে লিকুইড ফান্ডে থাকত। লিকুইড ফান্ডের রিটার্নের নিশ্চয়তা নেই।`)
     :L('Your balance is within 2 months of expenses: keep it in savings for instant needs.','আপনার জমা 2 মাসের খরচের মধ্যেই: তাৎক্ষণিক দরকারের জন্য সেভিংসেই রাখুন।');
-  $('ctaH').textContent=sur>0?L(`${lakh(sur)} is sitting idle. Let's plan it.`,`${lakh(sur)} অলস পড়ে আছে। আসুন পরিকল্পনা করি।`):L('Want a second look at your savings?','আপনার সঞ্চয় নিয়ে আরেকবার দেখে নিতে চান?');
+  $('ctaH').textContent=sur>0?L(`${lakh(sur)} is sitting idle. Let's plan it.`,`${lakh(sur)} সেভিংসে এমনিই পড়ে আছে। আসুন পরিকল্পনা করি।`):L('Want a second look at your savings?','আপনার সঞ্চয় নিয়ে আরেকবার দেখে নিতে চান?');
   const yr=L('/yr','/বছর');
   $('sAll').textContent=inr(allSav)+yr; $('sInf').textContent=inr(S*inf)+yr;
   const rv=allSav-S*inf; $('sReal').textContent=(rv<0?'−':'+')+inr(Math.abs(rv))+yr;
-  const savLead=withSrc(L('Hi Samir, I used the savings calculator and have some idle money to plan.','নমস্কার সমীরবাবু, আমি সেভিংস ক্যালকুলেটর ব্যবহার করেছি, কিছু অলস টাকার পরিকল্পনা করতে চাই।')
+  const savLead=withSrc(L('Hi Samir, I used the savings calculator and have some idle money to plan.','নমস্কার সমীরবাবু, আমি সেভিংস ক্যালকুলেটর ব্যবহার করেছি, সেভিংসের কিছু টাকার পরিকল্পনা করতে চাই।')
     +(S?'\n'+L(`My numbers: ${lakh(S)} in savings, ${lakh(E)} monthly expenses, ${slab}% slab.${sur>0?' About '+lakh(sur)+' is beyond 6 months of expenses.':''}`,
                `আমার হিসাব: সেভিংসে ${lakh(S)}, মাসিক খরচ ${lakh(E)}, ${slab}% স্ল্যাব।${sur>0?' প্রায় '+lakh(sur)+' 6 মাসের খরচের বাইরে।':''}`):''));
   $('savWa').href=WA+encodeURIComponent(savLead);
-  const savSub=encodeURIComponent(L('Planning my idle savings','আমার অলস সঞ্চয়ের পরিকল্পনা'));
+  const savSub=encodeURIComponent(L('Planning my idle savings','আমার সঞ্চয়ের পরিকল্পনা'));
   $('savMail1').href='mailto:ops@omfiwealth.com?subject='+savSub+'&body='+encodeURIComponent(savLead);
   $('savMail2').href='mailto:omfiwealthops@gmail.com?subject='+savSub+'&body='+encodeURIComponent(savLead);
   const lead=tab==='sav'?savLead:fdLead;
