@@ -394,6 +394,7 @@ const Q=new URLSearchParams(location.search);
 const SITE='calculator.omfiwealth.com';
 const WA='https://wa.me/919874125821?text=';
 const LOGO=document.querySelector('.brand img').src;
+const setUrl=u=>{try{history.replaceState(null,'',u)}catch(e){}};
 const SRC=(Q.get('src')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,30);
 let slab=30, tab='fd';
 let lang=(()=>{const q=Q.get('lang');if(q==='bn'||q==='en')return q;try{const s=localStorage.getItem('omfiLang');if(s==='bn'||s==='en')return s}catch(e){}return /^bn/i.test(navigator.language||'')?'bn':'en'})();
@@ -447,7 +448,7 @@ function applyLang(){
   $('langBtn').textContent=L('বাংলা','English'); $('langBtn').lang=L('bn','en');
   document.title=L('FD Tax Calculator · OMFI Wealth','FD ট্যাক্স ক্যালকুলেটর · OMFI Wealth');
 }
-const setLang=l=>{lang=l;try{localStorage.setItem('omfiLang',l)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)};
+const setLang=l=>{lang=l;try{localStorage.setItem('omfiLang',l)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',l);setUrl(u)};
 
 // all FD maths in one place, used by the calculator and the note
 function compute(P,rPct,n,sl,rdP,raP,rsP){
@@ -511,8 +512,8 @@ function initApp(){
       for(const gg of ['slabs','slabs2'])for(const x of $(gg).children)x.setAttribute('aria-pressed',+x.dataset.s===slab);calc()});
   }
   const show=w=>{const sav=w==='sav';tab=w;$('p-fd').hidden=sav;$('p-sav').hidden=!sav;$('t-fd').setAttribute('aria-selected',!sav);$('t-sav').setAttribute('aria-selected',sav);$('f1fd').hidden=sav;$('f1s').hidden=!sav;calc()};
-  $('t-fd').addEventListener('click',()=>{show('fd');history.replaceState(null,'','#fd')});
-  $('t-sav').addEventListener('click',()=>{show('sav');history.replaceState(null,'','#savings')});
+  $('t-fd').addEventListener('click',()=>{show('fd');setUrl('#fd')});
+  $('t-sav').addEventListener('click',()=>{show('sav');setUrl('#savings')});
   $('langBtn').addEventListener('click',()=>{setLang(B()?'en':'bn');applyLang();calc()});
   for(const id of ['amt','sAmt','exp'])$(id).addEventListener('blur',()=>{const v=num($(id).value);$(id).value=v?Math.round(v).toLocaleString('en-IN'):''});
   for(const id of ['amt','rate','yrs','rDebt','rArb','rSif','sAmt','exp','sRate','rLiq','infl'])$(id).addEventListener('input',calc);
