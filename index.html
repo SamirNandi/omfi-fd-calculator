@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FD Tax Calculator · OMFI Wealth</title>
-<meta name="description" content="What does your FD really pay after tax? See the TDS gap, compare FD, debt, arbitrage and hybrid SIF after tax, and what idle savings cost you. Free tool from OMFI Wealth, Kolkata.">
+<title>FD &amp; Savings Calculator · OMFI Wealth</title>
+<meta name="description" content="What do your FD and savings really earn after tax? See your FD’s TDS gap, compare FD, debt, arbitrage and hybrid SIF after tax, and what money sitting in savings costs you. Free tool from OMFI Wealth, Kolkata.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://calculator.omfiwealth.com/">
-<meta property="og:title" content="What does your FD really pay after tax?">
-<meta property="og:description" content="See your TDS gap, compare FD, debt, arbitrage and hybrid SIF after tax, and what idle savings cost you. Free tool from OMFI Wealth.">
-<meta property="og:image" content="https://calculator.omfiwealth.com/og.jpg">
+<meta property="og:title" content="What do your FD and savings really earn after tax?">
+<meta property="og:description" content="Free FD &amp; savings calculator: your FD after tax and the TDS gap, FD vs debt, arbitrage and hybrid SIF after tax, and what money sitting in savings costs you. From OMFI Wealth.">
+<meta property="og:image" content="https://calculator.omfiwealth.com/og-v2.jpg">
+<meta property="og:image:alt" content="Free FD and savings calculator: a 7.2% FD at the 30% slab pays 4.95% after tax; ₹15 lakh in savings loses ₹47,136 of real value a year.">
+<meta property="og:site_name" content="OMFI Wealth">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -185,7 +187,7 @@ html:lang(bn) body{line-height:1.55}
 .contact button.lang{font:inherit;font-size:12px;font-weight:700;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer;white-space:nowrap}
 .contact a{white-space:nowrap}
 /* Tax Note offer */
-.btn.wide,.actions.stack .btn{flex:1 1 100%!important}
+.btn.wide,.actions.stack .btn,.actions.mobonly .btn{flex:1 1 100%!important}
 .nhint{flex:1 1 100%;margin:-2px 0 2px;font-size:12px;color:var(--muted)}
 .nhint.light{color:inherit;opacity:.8}
 /* printable note */
@@ -345,6 +347,12 @@ html:lang(bn) .sheet{line-height:1.45}
 <div class="tile"><div class="k" data-t="tReal">Real change in value</div><div class="v b" id="sReal">–</div></div>
 </div>
 <div class="note" data-t="liqNote">Liquid funds can usually be redeemed on any business day; money typically reaches your bank in 1–2 working days. That's why the first 2 months stay in savings.</div>
+<div class="actions stack">
+<a class="btn p wide" id="sNote" href="https://wa.me/919874125821" target="_blank" rel="noopener" data-t="savNoteBtn">Get a free Savings Plan Note on WhatsApp</a>
+<p class="nhint" data-t="savNoteHint">One page with your three layers, what idle money costs you and Samir's comments on the surplus.</p>
+<a class="btn o" id="sBook" href="https://wa.me/919874125821" target="_blank" rel="noopener" data-t="sBook">Book a free savings review</a>
+<a class="btn o" id="sShare" href="#" target="_blank" rel="noopener" data-t="share">Share my result on WhatsApp</a>
+</div>
 </section>
 <section aria-live="polite">
 <div class="loss">
@@ -359,13 +367,18 @@ html:lang(bn) .sheet{line-height:1.45}
 <div class="ly"><div class="dot" style="background:var(--teal)"></div><div><b data-t="lyRes">Emergency reserve</b><small data-t="lyResS">Next 4 months · low-risk, easy-access options such as liquid funds</small></div><div class="n" id="lRes">–</div></div>
 <div class="ly hl"><div class="dot" style="background:var(--gold)"></div><div><b data-t="lySur">Surplus</b><small data-t="lySurS">Beyond 6 months of expenses · needs a plan</small></div><div class="n" id="lSur">–</div></div>
 </div>
+<div class="actions mobonly">
+<a class="btn p wide" id="sNote2" href="https://wa.me/919874125821" target="_blank" rel="noopener" data-t="savNoteBtn">Get a free Savings Plan Note on WhatsApp</a>
+<p class="nhint" data-t="savNoteHint">One page with your three layers, what idle money costs you and Samir's comments on the surplus.</p>
+<a class="btn o" id="sBook2" href="https://wa.me/919874125821" target="_blank" rel="noopener" data-t="sBook">Book a free savings review</a>
+<a class="btn o" id="sShare2" href="#" target="_blank" rel="noopener" data-t="share">Share my result on WhatsApp</a>
+</div>
 </div>
 <div class="cta2" id="ctaBox">
 <h3 id="ctaH">Let's plan your surplus</h3>
 <p data-t="ctaP">Where it should go depends on when you'll need it, your tax slab and how much ups and downs suit you. Let's work it out together, free and with no obligation.</p>
 <div class="actions">
-<a class="btn p wide" id="savWa" href="https://wa.me/919874125821" target="_blank" rel="noopener" data-t="savNoteBtn">Get a free Savings Plan Note on WhatsApp</a>
-<p class="nhint light" data-t="savNoteHint">One page with your three layers, what idle money costs you and Samir's comments on the surplus.</p>
+<a class="btn p" id="savWa" href="https://wa.me/919874125821" target="_blank" rel="noopener">WhatsApp +91 98741 25821</a>
 <a class="btn o" id="savMail1" href="mailto:ops@omfiwealth.com">ops@omfiwealth.com</a>
 <a class="btn o" id="savMail2" href="mailto:omfiwealthops@gmail.com">omfiwealthops@gmail.com</a>
 </div>
@@ -438,6 +451,7 @@ f2:'<b>জরুরি কথা।</b> শুধু উদাহরণ, কো�
 savNoteBtn:'WhatsApp-এ বিনামূল্যে সেভিংস প্ল্যান নোট নিন',
 savNoteHint:'এক পাতায় আপনার টাকার তিন স্তর, সেভিংসে পড়ে থাকা টাকার ক্ষতি আর উদ্বৃত্ত নিয়ে সমীরের মন্তব্য।',
 f1s:'<b>হিসাবের পদ্ধতি।</b> আপনার জমা তিন স্তরে ভাগ করা হয়েছে: হাতের টাকা (2 মাসের খরচ), ইমার্জেন্সি রিজার্ভ (পরের 4 মাসের খরচ) আর 6 মাসের বাইরের উদ্বৃত্ত। সেভিংসের সুদে প্রতি বছর আপনার স্ল্যাব হারে, 4% সেস সহ কর লাগে; পুরোনো কর ব্যবস্থায় সেভিংসের সুদে যে ছাড় পাওয়া যায়, তা ধরা হয়নি। “মূল্যবৃদ্ধিতে ক্ষয়” হল পুরো জমার ওপর ধরে নেওয়া মূল্যবৃদ্ধির হার, আর “মূল্যের আসল পরিবর্তন” হল কর বাদে সুদ থেকে সেই ক্ষয় বাদ দিয়ে যা থাকে। ইমার্জেন্সি রিজার্ভের হিসাবে সেভিংসের হারের বদলে ধরে নেওয়া লিকুইড ফান্ডের হারে আয়ের তুলনা করা হয়েছে, দুটোই কর বাদে। লিকুইড ফান্ডের লাভে টাকা তোলার সময় আপনার স্ল্যাব হারে কর লাগে; সহজ তুলনার জন্য এখানে প্রতি বছর কর ধরা হয়েছে। লিকুইড ফান্ড সাধারণত যে কোনও কাজের দিনে তোলা যায়, আর টাকা সাধারণত 1–2 কাজের দিনে ব্যাংকে পৌঁছায়। সেভিংস, লিকুইড ফান্ড ও মূল্যবৃদ্ধির হার ধরে নেওয়া এবং বদলায়। নিয়ম বদলাতে পারে; নিজের ক্ষেত্রে আপনার CA-র সঙ্গে মিলিয়ে নিন।',
+sBook:'বিনামূল্যে সেভিংস রিভিউ বুক করুন',
 f3:'<b>OMFI Wealth</b> · সমীর নন্দী, সহ-প্রতিষ্ঠাতা · AMFI-registered Mutual Fund Distributor · ARN-100216 · APRN08961'
 };
 const EN={};
@@ -446,7 +460,7 @@ function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>{const v=(B()?BN:EN)[el.dataset.t];if(v!=null)el.innerHTML=v});
   $('langBtn').textContent=L('বাংলা','English'); $('langBtn').lang=L('bn','en');
-  document.title=L('FD Tax Calculator · OMFI Wealth','FD ট্যাক্স ক্যালকুলেটর · OMFI Wealth');
+  document.title=L('FD & Savings Calculator · OMFI Wealth','FD ও সেভিংস ক্যালকুলেটর · OMFI Wealth');
 }
 const setLang=l=>{lang=l;try{localStorage.setItem('omfiLang',l)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',l);setUrl(u)};
 
@@ -547,9 +561,12 @@ function calc(){
   const vals={fd:c.fd,db:c.db,ar:c.ar,sf:c.sf}; const m=Math.max(c.fd-P,c.db-P,c.ar-P,c.sifOk?c.sf-P:0,1);
   for(const id of ['fd','db','ar','sf']){const g=vals[id]-P;$(id+'V').textContent=`${lakh(vals[id])}  (+${lakh(g)})`;$(id+'B').style.width=Math.max(0,g/m*100)+'%'}
   $('diff').textContent=bestText(c);
-  const share='https://'+SITE+'/?src=share'+(B()?'&lang=bn':'');
-  const msg=L(`My FD check (${share}): ${lakh(P)} FD at ${pc(c.r)} in the ${slab}% slab pays ${pc(c.keep)} after tax. Bank TDS ${inr(c.tds)}, real tax ${inr(c.tax)}.`,
-              `আমার FD হিসাব (${share}): ${pc(c.r)} হারে ${lakh(P)} FD, ${slab}% স্ল্যাবে কর বাদে দেয় ${pc(c.keep)}। ব্যাংকের TDS ${inr(c.tds)}, আসল কর ${inr(c.tax)}।`);
+  const fdLink='https://'+SITE+'/?src=share'+(B()?'&lang=bn':''), savLink=fdLink+'#savings';
+  const bothLinks=first=>first==='fd'
+    ?L(`Check your FD: ${fdLink}\nSee what money in savings costs you: ${savLink}`,`আপনার FD হিসাব করুন: ${fdLink}\nসেভিংসে পড়ে থাকা টাকার ক্ষতি দেখুন: ${savLink}`)
+    :L(`Check your savings: ${savLink}\nSee what your FD really pays after tax: ${fdLink}`,`আপনার সেভিংস হিসাব করুন: ${savLink}\nকর বাদে আপনার FD আসলে কত দেয় দেখুন: ${fdLink}`);
+  const msg=(P?L(`My FD check: ${lakh(P)} FD at ${pc(c.r)} in the ${slab}% slab pays ${pc(c.keep)} after tax. Bank TDS ${inr(c.tds)}, real tax ${inr(c.tax)}.`,
+                 `আমার FD হিসাব: ${pc(c.r)} হারে ${lakh(P)} FD, ${slab}% স্ল্যাবে কর বাদে দেয় ${pc(c.keep)}। ব্যাংকের TDS ${inr(c.tds)}, আসল কর ${inr(c.tax)}।`)+'\n\n':'')+bothLinks('fd');
   $('share').href=$('share2').href='https://wa.me/?text='+encodeURIComponent(msg);
   const fdLead=withSrc(L('Hi Samir, I used the FD calculator and would like a free FD review.','নমস্কার সমীরবাবু, আমি FD ক্যালকুলেটর ব্যবহার করেছি, বিনামূল্যে FD রিভিউ চাই।')+(P?'\n'+fdNums(c):''));
   $('book').href=$('book2').href=WA+encodeURIComponent(fdLead);
@@ -570,7 +587,13 @@ function calc(){
   $('sReal').textContent=(v.rv<0?'−':'+')+inr(Math.abs(v.rv))+yr;
   const savLead=withSrc(L('Hi Samir, I used the savings calculator and have some idle money to plan.','নমস্কার সমীরবাবু, আমি সেভিংস ক্যালকুলেটর ব্যবহার করেছি, সেভিংসের কিছু টাকার পরিকল্পনা করতে চাই।')+(S?'\n'+savNums(v):''));
   const sNoteLead=withSrc(L('Hi Samir, please send me my free one-page Savings Plan Note.','নমস্কার সমীরবাবু, আমাকে বিনামূল্যে এক পাতার সেভিংস প্ল্যান নোট পাঠান।')+(S?'\n'+savNums(v):''))+(S?'\nRef: '+savNoteUrl(v):'');
-  $('savWa').href=WA+encodeURIComponent(sNoteLead);
+  $('savWa').href=WA+encodeURIComponent(savLead);
+  $('sNote').href=$('sNote2').href=WA+encodeURIComponent(sNoteLead);
+  const sBookLead=withSrc(L('Hi Samir, I used the savings calculator and would like a free savings review.','নমস্কার সমীরবাবু, আমি সেভিংস ক্যালকুলেটর ব্যবহার করেছি, বিনামূল্যে সেভিংস রিভিউ চাই।')+(S?'\n'+savNums(v):''));
+  $('sBook').href=$('sBook2').href=WA+encodeURIComponent(sBookLead);
+  const sMsg=(S?L(`My savings check: ${lakh(S)} in savings ${v.rv<0?'loses '+inr(-v.rv)+' of real value':'gains '+inr(v.rv)+' in real value'} a year after tax and ${+(v.inf*100).toFixed(1)}% inflation.${sur>0?' '+lakh(sur)+' is beyond 6 months of expenses.':''}`,
+    `আমার সেভিংস হিসাব: সেভিংসে ${lakh(S)} রাখলে কর ও ${+(v.inf*100).toFixed(1)}% মূল্যবৃদ্ধির পরে বছরে ${v.rv<0?'আসল মূল্যের ক্ষয় '+inr(-v.rv):'আসল মূল্য বাড়ে '+inr(v.rv)}।${sur>0?' '+lakh(sur)+' 6 মাসের খরচের বাইরে।':''}`)+'\n\n':'')+bothLinks('sav');
+  $('sShare').href=$('sShare2').href='https://wa.me/?text='+encodeURIComponent(sMsg);
   const savSub=encodeURIComponent(L('Planning my idle savings','আমার সঞ্চয়ের পরিকল্পনা'));
   $('savMail1').href='mailto:ops@omfiwealth.com?subject='+savSub+'&body='+encodeURIComponent(savLead);
   $('savMail2').href='mailto:omfiwealthops@gmail.com?subject='+savSub+'&body='+encodeURIComponent(savLead);
