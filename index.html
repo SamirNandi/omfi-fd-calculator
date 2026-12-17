@@ -187,6 +187,7 @@ html:lang(bn) body{line-height:1.55}
 /* Tax Note offer */
 .btn.wide,.actions.stack .btn{flex:1 1 100%!important}
 .nhint{flex:1 1 100%;margin:-2px 0 2px;font-size:12px;color:var(--muted)}
+.nhint.light{color:inherit;opacity:.8}
 /* printable note */
 #note{background:#e9ecf3;min-height:100vh;padding:16px 0 40px;color:#15203d}
 .ntool{max-width:210mm;margin:0 auto 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 12px;font-size:13px;color:#5b6275}
@@ -212,6 +213,7 @@ html:lang(bn) .sheet{line-height:1.45}
 .sheet td:first-child,.sheet th:first-child{text-align:left}
 .sheet th{font-size:8.5pt;color:#5b6275;font-weight:600}
 .sheet tr.tot td{font-weight:800}
+.sheet .lay td:nth-child(2),.sheet .lay th:nth-child(2),.sheet .lay td:nth-child(4),.sheet .lay th:nth-child(4){text-align:left}
 .sheet tr.off td{color:#9aa1b2}
 .sheet .t2{max-width:125mm}
 .sheet .sch{margin-top:4px}
@@ -362,7 +364,8 @@ html:lang(bn) .sheet{line-height:1.45}
 <h3 id="ctaH">Let's plan your surplus</h3>
 <p data-t="ctaP">Where it should go depends on when you'll need it, your tax slab and how much ups and downs suit you. Let's work it out together, free and with no obligation.</p>
 <div class="actions">
-<a class="btn p" id="savWa" href="https://wa.me/919874125821" target="_blank" rel="noopener">WhatsApp +91 98741 25821</a>
+<a class="btn p wide" id="savWa" href="https://wa.me/919874125821" target="_blank" rel="noopener" data-t="savNoteBtn">Get a free Savings Plan Note on WhatsApp</a>
+<p class="nhint light" data-t="savNoteHint">One page with your three layers, what idle money costs you and Samir's comments on the surplus.</p>
 <a class="btn o" id="savMail1" href="mailto:ops@omfiwealth.com">ops@omfiwealth.com</a>
 <a class="btn o" id="savMail2" href="mailto:omfiwealthops@gmail.com">omfiwealthops@gmail.com</a>
 </div>
@@ -430,6 +433,8 @@ lySur:'উদ্বৃত্ত', lySurS:'6 মাসের খরচের ব�
 ctaP:'এই টাকা কোথায় রাখা উচিত, তা নির্ভর করে কবে দরকার হবে, আপনার করের স্ল্যাব আর কতটা ওঠানামা আপনার পক্ষে সহনীয় তার ওপর। চলুন একসঙ্গে ঠিক করি, বিনামূল্যে, কোনও বাধ্যবাধকতা ছাড়া।',
 f1:'<b>হিসাবের পদ্ধতি।</b> FD-র সুদে প্রতি বছর আপনার স্ল্যাব হারে, 4% সেস সহ কর লাগে, তাই চক্রবৃদ্ধির জন্য কম টাকা থাকে; TDS ধরা হয়েছে 10% (PAN থাকলে, ব্যাংকের সীমার ওপরে)। ডেট ফান্ডের লাভে টাকা তোলার সময় আপনার স্ল্যাব হারে কর লাগে। আর্বিট্রেজ ফান্ড ও হাইব্রিড SIF-এর লাভ দীর্ঘমেয়াদি ধরা হয়েছে (12 মাসের বেশি রাখা; কিছু হাইব্রিড SIF-এ 24 মাস লাগে), কর 12.5% ও সেস; বছরে ₹1.25 লাখের ছাড় এবং সারচার্জ ধরা হয়নি। লিকুইড ও ডেট ফান্ডের লাভে আপনার স্ল্যাব হারে কর লাগে; সহজ তুলনার জন্য সেভিংস ট্যাবে লিকুইড ফান্ডের আয়ে প্রতি বছর কর ধরা হয়েছে (বাস্তবে কর লাগে শুধু তোলার সময়)। TDS-এর পরে বাকি কর বছরে ₹10,000-এর বেশি হলে অ্যাডভান্স ট্যাক্স দিতে হয় (ব্যবসার আয় নেই এমন নিবাসী প্রবীণ নাগরিকদের ছাড় আছে)। নিয়ম বদলাতে পারে; নিজের ক্ষেত্রে আপনার CA-র সঙ্গে মিলিয়ে নিন।',
 f2:'<b>জরুরি কথা।</b> শুধু উদাহরণ, কোনও পূর্বাভাস বা সুপারিশ নয়। ফান্ডের রিটার্ন বাজারের সঙ্গে যুক্ত এবং নিশ্চিত নয়; মিউচুয়াল ফান্ড ও SIF ডিপোজিট বিমার আওতায় পড়ে না। SIF-এ PAN প্রতি ₹10 লাখ লাগে। মিউচুয়াল ফান্ড ও SIF-এ বিনিয়োগ বাজারের ঝুঁকি সাপেক্ষ, স্কিম ও স্ট্র্যাটেজি সংক্রান্ত সমস্ত নথি মনোযোগ দিয়ে পড়ুন। (Mutual fund investments are subject to market risks, read all scheme related documents carefully.) এখানে যা লেখেন তা কোথাও সংরক্ষিত বা পাঠানো হয় না, যদি না আপনি নিজে WhatsApp বা ইমেলে আমাদের পাঠান।',
+savNoteBtn:'WhatsApp-এ বিনামূল্যে সেভিংস প্ল্যান নোট নিন',
+savNoteHint:'এক পাতায় আপনার টাকার তিন স্তর, সেভিংসে পড়ে থাকা টাকার ক্ষতি আর উদ্বৃত্ত নিয়ে সমীরের মন্তব্য।',
 f3:'<b>OMFI Wealth</b> · সমীর নন্দী, সহ-প্রতিষ্ঠাতা · AMFI-registered Mutual Fund Distributor · ARN-100216 · APRN08961'
 };
 const EN={};
@@ -480,7 +485,22 @@ const noteUrl=c=>{
   return 'https://'+SITE+'/?'+p;
 };
 
-if(Q.get('note')){renderNote()}else{initApp()}
+function computeSav(S,E,sl,srP,rlP,infP){
+  const t=sl/100*CESS, sr=srP/100, rl=rlP/100, inf=infP/100;
+  const inst=Math.min(S,2*E), res=Math.min(S-inst,4*E), sur=Math.max(0,S-inst-res), allSav=S*sr*(1-t);
+  return {S,E,sl,t,sr,rl,inf,inst,res,sur,allSav,infl:S*inf,rv:allSav-S*inf,more:res*(rl-sr)*(1-t),resSav:res*sr*(1-t),resLiq:res*rl*(1-t)};
+}
+const savNums=v=>L(`My numbers: ${lakh(v.S)} in savings, ${lakh(v.E)} monthly expenses, ${v.sl}% slab.${v.sur>0?' About '+lakh(v.sur)+' is beyond 6 months of expenses.':''}`,
+                   `আমার হিসাব: সেভিংসে ${lakh(v.S)}, মাসিক খরচ ${lakh(v.E)}, ${v.sl}% স্ল্যাব।${v.sur>0?' প্রায় '+lakh(v.sur)+' 6 মাসের খরচের বাইরে।':''}`);
+const savNoteUrl=v=>{
+  const p=new URLSearchParams({snote:1,b:Math.round(v.S),e:Math.round(v.E),s:v.sl});
+  const sr=+(v.sr*100).toFixed(2), lq=+(v.rl*100).toFixed(1), inf=+(v.inf*100).toFixed(1);
+  if(sr!==2.7)p.set('sr',sr); if(lq!==6.5)p.set('lq',lq); if(inf!==5)p.set('in',inf);
+  if(B())p.set('lang','bn'); if(SRC)p.set('src',SRC);
+  return 'https://'+SITE+'/?'+p;
+};
+
+if(Q.get('note')){renderNote()}else if(Q.get('snote')){renderSNote()}else{initApp()}
 
 function initApp(){
   for(const g of ['slabs','slabs2']){
@@ -494,6 +514,11 @@ function initApp(){
   $('langBtn').addEventListener('click',()=>{setLang(B()?'en':'bn');applyLang();calc()});
   for(const id of ['amt','sAmt','exp'])$(id).addEventListener('blur',()=>{const v=num($(id).value);$(id).value=v?Math.round(v).toLocaleString('en-IN'):''});
   for(const id of ['amt','rate','yrs','rDebt','rArb','rSif','sAmt','exp','sRate','rLiq','infl'])$(id).addEventListener('input',calc);
+  // demo and campaign links can pre-fill the inputs, e.g. ?a=5000000&s=30 or ?sb=3000000&e=150000#savings
+  const fill=(k,id,big)=>{if(Q.has(k)){const v=num(Q.get(k));$(id).value=big?Math.round(v).toLocaleString('en-IN'):v}};
+  fill('a','amt',1);fill('r','rate');fill('y','yrs');fill('d','rDebt');fill('ar','rArb');fill('sf','rSif');
+  fill('sb','sAmt',1);fill('e','exp',1);fill('sr','sRate');fill('lq','rLiq');fill('in','infl');
+  if(Q.has('s')&&SLABS.includes(+Q.get('s'))){slab=+Q.get('s');for(const gg of ['slabs','slabs2'])for(const x of $(gg).children)x.setAttribute('aria-pressed',+x.dataset.s===slab)}
   applyLang();
   if(location.hash==='#savings')show('sav'); else calc();
 }
@@ -503,6 +528,7 @@ function calc(){
   const c=compute(P,num($('rate').value),n,slab,num($('rDebt').value),num($('rArb').value),num($('rSif').value));
   $('keepPct').textContent=pc(c.keep);
   $('keepLine').textContent=!P?L('Enter your FD amount.','FD-র পরিমাণ লিখুন।')
+    :c.tax<=0?L(`On ${lakh(P)} at ${pc(c.r)}, there is no tax at this slab: you keep all ${inr(c.interest)} a year.`,`${lakh(P)}-এ ${pc(c.r)} হারে, এই স্ল্যাবে কোনও কর নেই: বছরে পুরো ${inr(c.interest)} আপনার হাতে থাকে।`)
     :L(`On ${lakh(P)} at ${pc(c.r)}, you keep ${inr(c.interest-c.tax)} a year after tax, not ${inr(c.interest)}.`,
        `${lakh(P)}-এ ${pc(c.r)} হারে, কর বাদে বছরে আপনার হাতে থাকে ${inr(c.interest-c.tax)}, ${inr(c.interest)} নয়।`);
   $('tds').textContent=inr(c.tds); $('tax').textContent=inr(c.tax);
@@ -527,10 +553,8 @@ function calc(){
   const noteLead=withSrc(L('Hi Samir, please send me my free one-page FD Tax Note.','নমস্কার সমীরবাবু, আমাকে বিনামূল্যে এক পাতার FD ট্যাক্স নোট পাঠান।')+(P?'\n'+fdNums(c):''))+(P?'\nRef: '+noteUrl(c):'');
   $('noteBtn').href=$('noteBtn2').href=WA+encodeURIComponent(noteLead);
   // savings
-  const S=num($('sAmt').value), E=num($('exp').value), t=c.t;
-  const sr=num($('sRate').value)/100, rl=num($('rLiq').value)/100, inf=num($('infl').value)/100;
-  const inst=Math.min(S,2*E), res=Math.min(S-inst,4*E), sur=Math.max(0,S-inst-res);
-  const more=res*(rl-sr)*(1-t), allSav=S*sr*(1-t);
+  const v=computeSav(num($('sAmt').value),num($('exp').value),slab,num($('sRate').value),num($('rLiq').value),num($('infl').value));
+  const {S,inst,res,sur,sr,rl,more}=v;
   $('lInst').textContent=lakh(inst); $('lRes').textContent=lakh(res); $('lSur').textContent=lakh(sur);
   $('sMore').textContent=more>0?inr(more):'—';
   $('sLine').textContent=!S?L('Enter your balance.','আপনার জমার পরিমাণ লিখুন।'):res>0
@@ -539,12 +563,11 @@ function calc(){
     :L('Your balance is within 2 months of expenses: keep it in savings for instant needs.','আপনার জমা 2 মাসের খরচের মধ্যেই: তাৎক্ষণিক দরকারের জন্য সেভিংসেই রাখুন।');
   $('ctaH').textContent=sur>0?L(`${lakh(sur)} is sitting idle. Let's plan it.`,`${lakh(sur)} সেভিংসে এমনিই পড়ে আছে। আসুন পরিকল্পনা করি।`):L('Want a second look at your savings?','আপনার সঞ্চয় নিয়ে আরেকবার দেখে নিতে চান?');
   const yr=L('/yr','/বছর');
-  $('sAll').textContent=inr(allSav)+yr; $('sInf').textContent=inr(S*inf)+yr;
-  const rv=allSav-S*inf; $('sReal').textContent=(rv<0?'−':'+')+inr(Math.abs(rv))+yr;
-  const savLead=withSrc(L('Hi Samir, I used the savings calculator and have some idle money to plan.','নমস্কার সমীরবাবু, আমি সেভিংস ক্যালকুলেটর ব্যবহার করেছি, সেভিংসের কিছু টাকার পরিকল্পনা করতে চাই।')
-    +(S?'\n'+L(`My numbers: ${lakh(S)} in savings, ${lakh(E)} monthly expenses, ${slab}% slab.${sur>0?' About '+lakh(sur)+' is beyond 6 months of expenses.':''}`,
-               `আমার হিসাব: সেভিংসে ${lakh(S)}, মাসিক খরচ ${lakh(E)}, ${slab}% স্ল্যাব।${sur>0?' প্রায় '+lakh(sur)+' 6 মাসের খরচের বাইরে।':''}`):''));
-  $('savWa').href=WA+encodeURIComponent(savLead);
+  $('sAll').textContent=inr(v.allSav)+yr; $('sInf').textContent=inr(v.infl)+yr;
+  $('sReal').textContent=(v.rv<0?'−':'+')+inr(Math.abs(v.rv))+yr;
+  const savLead=withSrc(L('Hi Samir, I used the savings calculator and have some idle money to plan.','নমস্কার সমীরবাবু, আমি সেভিংস ক্যালকুলেটর ব্যবহার করেছি, সেভিংসের কিছু টাকার পরিকল্পনা করতে চাই।')+(S?'\n'+savNums(v):''));
+  const sNoteLead=withSrc(L('Hi Samir, please send me my free one-page Savings Plan Note.','নমস্কার সমীরবাবু, আমাকে বিনামূল্যে এক পাতার সেভিংস প্ল্যান নোট পাঠান।')+(S?'\n'+savNums(v):''))+(S?'\nRef: '+savNoteUrl(v):'');
+  $('savWa').href=WA+encodeURIComponent(sNoteLead);
   const savSub=encodeURIComponent(L('Planning my idle savings','আমার সঞ্চয়ের পরিকল্পনা'));
   $('savMail1').href='mailto:ops@omfiwealth.com?subject='+savSub+'&body='+encodeURIComponent(savLead);
   $('savMail2').href='mailto:omfiwealthops@gmail.com?subject='+savSub+'&body='+encodeURIComponent(savLead);
@@ -619,6 +642,68 @@ ${cmpRow(L('Hybrid SIF','হাইব্রিড SIF'),pc(c.rs,1)+L(' (assumed)
   if(keep){if($('nName'))$('nName').innerHTML=keep.name;if($('nCom'))$('nCom').innerHTML=keep.com}
   $('nPrint').addEventListener('click',()=>window.print());
   $('nLang').addEventListener('click',()=>{const k={name:$('nName')?.innerHTML||'',com:$('nCom')?.innerHTML||''};setLang(B()?'en':'bn');renderNote(k)});
+}
+// One-page Savings Plan Note: opened from the link in a "Savings Plan Note" WhatsApp request
+function renderSNote(keep){
+  document.documentElement.style.colorScheme='light';
+  document.documentElement.lang=lang;
+  $('app').hidden=true; $('note').hidden=false;
+  document.title=L('Savings Plan Note · OMFI Wealth','সেভিংস প্ল্যান নোট · OMFI Wealth');
+  const g=(k,d)=>Q.has(k)?num(Q.get(k)):d;
+  const sl=Q.has('s')&&SLABS.includes(+Q.get('s'))?+Q.get('s'):30;
+  const v=computeSav(g('b',0),g('e',0),sl,g('sr',2.7),g('lq',6.5),g('in',5));
+  const date=new Date().toLocaleDateString(L('en-IN','bn-IN-u-nu-latn'),{day:'numeric',month:'long',year:'numeric'});
+  const row=(a,b,cls='')=>`<tr class="${cls}"><td>${a}</td><td>${b}</td></tr>`;
+  const sgn=x=>(x<0?'−':'+')+inr(Math.abs(x));
+  $('note').innerHTML=`
+<div class="ntool"><button type="button" class="p" id="nPrint">${L('Save as PDF / Print','PDF হিসেবে সেভ / প্রিন্ট')}</button><button type="button" id="nLang" lang="${L('bn','en')}">${L('বাংলা','English')}</button>
+<span>${L('Click the name and the comments box to type in them, then save as PDF.','নাম ও মন্তব্যের ঘরে ক্লিক করে লিখুন, তারপর PDF হিসেবে সেভ করুন।')}</span></div>
+<article class="sheet">
+<header class="nh"><img src="${LOGO}" alt="OMFI Wealth"><div><h1>${L('Savings Plan Note','সেভিংস প্ল্যান নোট')}</h1>
+<div class="nmeta"><span class="nfor">${L('Prepared for','যাঁর জন্য')}: <span class="ed" id="nName" contenteditable="true" data-ph="${L('Client name','ক্লায়েন্টের নাম')}"></span> · </span>${date}</div></div></header>
+${!v.S?`<p class="nfl">${L('This link has no savings balance.','এই লিঙ্কে সেভিংসের পরিমাণ নেই।')}</p>`:`
+<div class="nk"><div><small>${L('Balance in savings','সেভিংসে জমা')}</small><b>${inr(v.S)}</b></div><div><small>${L('Monthly expenses','মাসিক খরচ')}</small><b>${inr(v.E)}</b></div>
+<div><small>${L('Tax slab','করের স্ল্যাব')}</small><b>${sl}% + 4% ${L('cess','সেস')}</b></div><div><small>${L('Savings interest rate','সেভিংসের সুদের হার')}</small><b>${pc(v.sr,1)}</b></div></div>
+<div class="nbig"><span>${v.rv<0?L('If it all stays in savings, it loses','সবটাই সেভিংসে থাকলে বছরে আসল মূল্যের ক্ষয়'):L('If it all stays in savings, its real value grows by','সবটাই সেভিংসে থাকলে বছরে আসল মূল্য বাড়ে')}</span><b>${inr(Math.abs(v.rv))}</b><span>${v.rv<0?L('of real value a year, after tax and rising prices','কর ও মূল্যবৃদ্ধির পরে'):L('a year, after tax and rising prices','কর ও মূল্যবৃদ্ধির পরে')}</span></div>
+<h2>${L('1. Your money in three layers','1. আপনার টাকা তিন স্তরে')}</h2>
+<table class="cmp lay"><tr><th>${L('Layer','স্তর')}</th><th>${L('Rule','নিয়ম')}</th><th>${L('Amount','পরিমাণ')}</th><th>${L('Where it could sit','কোথায় রাখা যায়')}</th></tr>
+<tr><td>${L('Instant money','হাতের টাকা')}</td><td>${L('2 months of expenses','2 মাসের খরচ')}</td><td>${inr(v.inst)}</td><td>${L('Savings account','সেভিংস অ্যাকাউন্ট')}</td></tr>
+<tr><td>${L('Emergency reserve','ইমার্জেন্সি রিজার্ভ')}</td><td>${L('Next 4 months','পরের 4 মাস')}</td><td>${inr(v.res)}</td><td>${L('Low-risk, easy-access options such as liquid funds','কম ঝুঁকির, সহজে তোলা যায় এমন বিকল্প, যেমন লিকুইড ফান্ড')}</td></tr>
+<tr class="tot"><td>${L('Surplus','উদ্বৃত্ত')}</td><td>${L('Beyond 6 months','6 মাসের বাইরে')}</td><td>${inr(v.sur)}</td><td>${L('Needs a plan: see comments','পরিকল্পনা দরকার: মন্তব্য দেখুন')}</td></tr>
+</table>
+<h2>${L('2. What keeping it all in savings costs, each year','2. সবটাই সেভিংসে রাখলে বছরে কত ক্ষতি')}</h2>
+<table class="t2">
+${row(L(`Savings interest at ${pc(v.sr,1)}, after tax`,`সেভিংসের সুদ, ${pc(v.sr,1)} হারে, কর বাদে`),'+'+inr(v.allSav))}
+${row(L(`Lost to rising prices at ${pc(v.inf,1)}`,`মূল্যবৃদ্ধিতে ক্ষয়, ${pc(v.inf,1)} হারে`),'−'+inr(v.infl))}
+${row(L('Real change in value','মূল্যের আসল পরিবর্তন'),sgn(v.rv),'tot')}
+</table>
+<h2>${L('3. Emergency reserve: savings or a liquid fund','3. ইমার্জেন্সি রিজার্ভ: সেভিংস না লিকুইড ফান্ড')}</h2>
+${v.res>0?`<table class="t2">
+${row(L('Emergency reserve','ইমার্জেন্সি রিজার্ভ'),inr(v.res))}
+${row(L(`In savings at ${pc(v.sr,1)}, after tax, a year`,`সেভিংসে ${pc(v.sr,1)} হারে, কর বাদে, বছরে`),inr(v.resSav))}
+${row(L(`In a liquid fund at an assumed ${pc(v.rl,1)}, after tax, a year`,`লিকুইড ফান্ডে ধরে নেওয়া ${pc(v.rl,1)} হারে, কর বাদে, বছরে`),inr(v.resLiq))}
+${row(L('Difference a year','বছরে পার্থক্য'),sgn(v.resLiq-v.resSav),'tot')}
+</table>
+<p class="nsm">${L('Liquid fund money usually reaches your bank in 1–2 working days; returns are market-linked and not guaranteed. Gains are taxed at your slab when you redeem; shown here as if taxed each year.','লিকুইড ফান্ডের টাকা সাধারণত 1–2 কাজের দিনে ব্যাংকে পৌঁছায়; রিটার্ন বাজারের সঙ্গে যুক্ত এবং নিশ্চিত নয়। লাভে টাকা তোলার সময় আপনার স্ল্যাব হারে কর লাগে; এখানে প্রতি বছর কর ধরা হয়েছে।')}</p>`
+:`<p class="nfl">${L('Your balance is within 2 months of expenses: keep it in savings for instant needs.','আপনার জমা 2 মাসের খরচের মধ্যেই: তাৎক্ষণিক দরকারের জন্য সেভিংসেই রাখুন।')}</p>`}
+<h2>${L('4. Worth checking','4. মিলিয়ে দেখার বিষয়')}</h2>
+<ul>
+<li>${L('Check the monthly expenses figure: all three layers depend on it. Spread yearly costs such as insurance premiums and school fees over 12 months.','মাসিক খরচের হিসাবটা মিলিয়ে নিন: তিনটি স্তরই এর ওপর নির্ভর করে। বিমার প্রিমিয়াম, স্কুলের ফি-র মতো বার্ষিক খরচও 12 মাসে ভাগ করে ধরুন।')}</li>
+<li>${L('Keep anything you may need within a day or two in savings, not in a fund.','এক-দু’দিনের মধ্যে দরকার হতে পারে এমন টাকা সেভিংসেই রাখুন, ফান্ডে নয়।')}</li>
+<li>${L("Where the surplus should go depends on when you'll need it, your tax slab and how much ups and downs suit you. That is what we plan together.",'উদ্বৃত্ত কোথায় যাবে, তা নির্ভর করে কবে দরকার হবে, আপনার করের স্ল্যাব আর কতটা ওঠানামা আপনার পক্ষে সহনীয় তার ওপর। সেটাই আমরা একসঙ্গে ঠিক করি।')}</li>
+</ul>
+<div class="ncom"><h2>${L('5. Comments from OMFI Wealth','5. OMFI Wealth-এর মন্তব্য')}</h2>
+<div class="ed box" id="nCom" contenteditable="true" data-ph="${L('Type your comments on the surplus here','উদ্বৃত্ত নিয়ে মন্তব্য এখানে লিখুন')}"></div></div>`}
+<footer class="nf">
+<p>${L('<b>Important.</b> Illustrative only, not a forecast or a recommendation. Rates are assumptions: savings, liquid fund and inflation rates change. Liquid fund gains are taxed at your slab when you redeem; this note shows them as if taxed each year, for easy comparison. Rules can change; confirm your own case with your CA. Mutual funds are not covered by deposit insurance. Mutual fund investments are subject to market risks; read all scheme related documents carefully.',
+'<b>জরুরি কথা।</b> শুধু উদাহরণ, কোনও পূর্বাভাস বা সুপারিশ নয়। হারগুলি ধরে নেওয়া: সেভিংস, লিকুইড ফান্ড ও মূল্যবৃদ্ধির হার বদলায়। লিকুইড ফান্ডের লাভে টাকা তোলার সময় আপনার স্ল্যাব হারে কর লাগে; সহজ তুলনার জন্য এই নোটে প্রতি বছর কর ধরা হয়েছে। নিয়ম বদলাতে পারে; নিজের ক্ষেত্রে আপনার CA-র সঙ্গে মিলিয়ে নিন। মিউচুয়াল ফান্ড ডিপোজিট বিমার আওতায় পড়ে না। মিউচুয়াল ফান্ডে বিনিয়োগ বাজারের ঝুঁকি সাপেক্ষ, স্কিম সংক্রান্ত সমস্ত নথি মনোযোগ দিয়ে পড়ুন। (Mutual fund investments are subject to market risks, read all scheme related documents carefully.)')}</p>
+<p><b>${L('Prepared by Samir Nandi, Wealth Architect, OMFI Wealth','প্রস্তুতকারী: সমীর নন্দী, ওয়েলথ আর্কিটেক্ট, OMFI Wealth')}</b> · AMFI-registered Mutual Fund Distributor · ARN-100216 · APRN08961</p>
+<p>ED-79, Rajdanga Main Road, Sector E, Kasba, Kolkata 700107 · WhatsApp +91 98741 25821 · ops@omfiwealth.com · omfiwealthops@gmail.com · omfiwealth.com</p>
+</footer>
+</article>`;
+  if(keep){if($('nName'))$('nName').innerHTML=keep.name;if($('nCom'))$('nCom').innerHTML=keep.com}
+  $('nPrint').addEventListener('click',()=>window.print());
+  $('nLang').addEventListener('click',()=>{const k={name:$('nName')?.innerHTML||'',com:$('nCom')?.innerHTML||''};setLang(B()?'en':'bn');renderSNote(k)});
 }
 addEventListener('beforeprint',()=>{for(const id of ['nName','nCom']){const e=$(id);if(e&&!e.textContent.trim())e.innerHTML=''}});
 }
